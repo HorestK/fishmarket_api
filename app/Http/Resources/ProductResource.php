@@ -22,7 +22,8 @@ class ProductResource extends JsonResource
             'image' => $this->image,
             'stock' => $this->stock,
             'price' => $this->price,
-            'sale_price' => $this->sale_price
+            'sale_price' => $this->sale_price,
+            'is_liked' => (bool) $this->likers_exists
         ];
     }
 }

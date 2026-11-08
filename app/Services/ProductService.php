@@ -7,9 +7,19 @@ use App\Models\Product;
 
 class ProductService
 {
-    public function getProducts(IndexDTO $dto){
-        if($dto->isDiscounts) return Product::inDiscounts()->take(10)->get();
+    public function getProducts(IndexDTO $dto, int|null $userId){
+        if ($dto->isDiscounts) {
+            $query = Product::inDiscounts()->take(10);
+        } else {
+            $query = Product::query();
+        }
 
-        return Product::all();
+        if ($userId) {
+            $query->withExists(['likers' => function ($query) use ($userId) {
+                $query->where('likes.user_id', $userId);
+            }]);
+        }
+
+        return $query->get();
     }
 }
