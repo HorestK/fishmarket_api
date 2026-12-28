@@ -54,4 +54,18 @@ class UserService
             return false;
         }
     }
+
+    public function wishlistProduct(int $userId){
+        $query = Product::query();
+
+        $query->whereHas('likers', function ($query) use ($userId){
+            $query->where('user_id', $userId);
+        });
+
+        $query->withExists(['likers' => function ($query) use ($userId) {
+            $query->where('likes.user_id', $userId);
+        }]);
+
+        return $query->get();
+    }
 }
